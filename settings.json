@@ -1,0 +1,15 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "powershell -Command \"[Console]::OutputEncoding = [System.Text.Encoding]::UTF8; $enc = New-Object System.Text.UTF8Encoding($true); $c = [System.IO.File]::ReadAllText('.claude/skills/00_common_coding_rules.md', $enc) + [char]10+[char]10 + [System.IO.File]::ReadAllText('.claude/skills/20_windows_mfc_machine_vision_opencv.md', $enc) + [char]10+[char]10 + [System.IO.File]::ReadAllText('.claude/skills/50_code_review_rules.md', $enc); $obj = [ordered]@{hookSpecificOutput=[ordered]@{hookEventName='SessionStart';additionalContext=$c}}; ConvertTo-Json $obj -Compress -Depth 3\"",
+            "statusMessage": "프로젝트 스킬 로딩 중..."
+          }
+        ]
+      }
+    ]
+  }
+}
