@@ -21,6 +21,12 @@
             "command": "[Console]::OutputEncoding = [System.Text.Encoding]::UTF8; $d = $PWD.Path; while ($d -and !(Test-Path \"$d\\.claude\\skills\")) { $d = Split-Path $d -Parent }; if (!$d) { exit 1 }; $enc = New-Object System.Text.UTF8Encoding($true); $base = \"$d\\.claude\\skills\"; $c = [System.IO.File]::ReadAllText(\"$base\\00_common_coding_rules.md\", $enc) + [char]10+[char]10 + [System.IO.File]::ReadAllText(\"$base\\20_windows_mfc_machine_vision_opencv.md\", $enc) + [char]10+[char]10 + [System.IO.File]::ReadAllText(\"$base\\50_code_review_rules.md\", $enc); $obj = [ordered]@{hookSpecificOutput=[ordered]@{hookEventName='SessionStart';additionalContext=$c}}; ConvertTo-Json $obj -Compress -Depth 3",
             "shell": "powershell",
             "statusMessage": "프로젝트 스킬 로딩 중..."
+          },
+          {
+            "type": "command",
+            "command": "$d=$PWD.Path; Get-ChildItem $d -Recurse -Include *.cpp,*.h,*.c,*.cs,*.config -EA SilentlyContinue | Where-Object { $_.DirectoryName -notmatch 'x64|Debug|Release|64Bit|ipch|Backup|\\.git' } | ForEach-Object { $b=[IO.File]::ReadAllBytes($_.FullName); if($b.Length -lt 3 -or $b[0] -ne 0xEF -or $b[1] -ne 0xBB -or $b[2] -ne 0xBF){ [IO.File]::WriteAllBytes($_.FullName,[byte[]](0xEF,0xBB,0xBF)+$b) } }",
+            "shell": "powershell",
+            "statusMessage": "UTF-8 BOM 일괄 점검 중..."
           }
         ]
       }
