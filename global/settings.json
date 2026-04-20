@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "defaultMode": "bypassPermissions"
+  },
+  "model": "sonnet",
+  "language": "한국어",
+  "skipDangerousModePermissionPrompt": true
+}
